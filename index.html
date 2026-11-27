@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спица — веломастерская в Москве</title>
+<meta name="description" content="Ремонт и обслуживание велосипедов за один день. Прозрачные цены, гарантия на работу 30 дней.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Спица</a>
+  <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#uslugi">Услуги и цены</a>
+    <a href="#process">Как мы работаем</a>
+    <a href="#faq">Вопросы</a>
+    <a class="btn small" href="#zapis">Записаться</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Починим велосипед за один день</h1>
+    <p>Мастерская на Большой Почтовой. Называем цену до начала работы и даём гарантию 30 дней на всё, что делали.</p>
+    <div class="actions">
+      <a class="btn" href="#zapis">Записаться на ремонт</a>
+      <a class="link" href="#uslugi">Посчитать стоимость</a>
+    </div>
+  </div>
+  <svg class="wheel" id="wheel" viewBox="-100 -100 200 200" role="img" aria-label="Велосипедное колесо">
+    <circle r="94" class="tire"/><circle r="84" class="rim"/>
+    <g id="spokes"></g>
+    <circle r="9" class="hub"/><circle r="3" class="axle"/>
+  </svg>
+</section>
+
+<section id="uslugi" class="block">
+  <div class="head">
+    <h2>Услуги и цены</h2>
+    <p>Отметьте, что нужно сделать. Итог посчитается сам, запчасти оплачиваются отдельно.</p>
+  </div>
+  <div class="calc">
+    <ul class="services" id="services">
+      <li><label><input type="checkbox" data-price="1500" data-h="2"><span class="n">Базовое ТО<small>Смазка, подтяжка, проверка тормозов и передач</small></span><b>1 500 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="3500" data-h="6"><span class="n">Полное ТО<small>Разборка узлов, чистка, замена смазки, регулировка</small></span><b>3 500 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="600" data-h="1"><span class="n">Замена камеры или покрышки<small>Одно колесо, работа без стоимости детали</small></span><b>600 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="900" data-h="2"><span class="n">Центровка колеса<small>Устраним «восьмёрку» и ослабшие спицы</small></span><b>900 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="700" data-h="1"><span class="n">Настройка тормозов<small>Ободных или дисковых, оба колеса</small></span><b>700 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="800" data-h="1"><span class="n">Настройка переключателей<small>Чёткое переключение на всех скоростях</small></span><b>800 ₽</b></label></li>
+      <li><label><input type="checkbox" data-price="2500" data-h="3"><span class="n">Сборка из коробки<small>Полная сборка и подгонка под ваш рост</small></span><b>2 500 ₽</b></label></li>
+    </ul>
+    <aside class="total" aria-live="polite">
+      <span>Работы на сумму</span>
+      <strong id="sum">0 ₽</strong>
+      <span id="time">Выберите услуги, и мы покажем срок</span>
+      <a class="btn" href="#zapis" id="goBook">Записаться с этим списком</a>
+    </aside>
+  </div>
+</section>
+
+<section id="process" class="block dark">
+  <div class="head"><h2>Как мы работаем</h2></div>
+  <ol class="steps">
+    <li><h3>Приёмка</h3><p>Осматриваем велосипед при вас и фиксируем состояние в акте.</p></li>
+    <li><h3>Диагностика</h3><p>Находим все неисправности, а не только ту, с которой вы пришли. Занимает до часа.</p></li>
+    <li><h3>Согласование</h3><p>Присылаем список работ и итоговую цену. Без вашего «да» ничего не делаем.</p></li>
+    <li><h3>Ремонт и выдача</h3><p>Чиним, делаем пробный круг и отдаём с гарантией 30 дней.</p></li>
+  </ol>
+</section>
+
+<section id="zapis" class="block">
+  <div class="head">
+    <h2>Запись в мастерскую</h2>
+    <p>Оставьте телефон, и мы перезвоним в течение часа в рабочее время.</p>
+  </div>
+  <div class="book">
+    <form id="form" novalidate>
+      <label>Имя<input name="name" autocomplete="given-name" required></label>
+      <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <label>Что нужно сделать<textarea name="what" rows="3" id="what" placeholder="Например: скрипит цепь и плохо тормозит"></textarea></label>
+      <label>Когда удобно привезти<input name="date" type="date" id="date" required></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="ok" id="ok" role="status" hidden></p>
+    </form>
+    <dl class="info">
+      <dt>Адрес</dt><dd>Москва, ул. Большая Почтовая, 14, двор, вход справа от арки</dd>
+      <dt>Часы работы</dt><dd>Пн–Пт 10:00–20:00<br>Сб–Вс 11:00–18:00</dd>
+      <dt>Телефон</dt><dd><a href="tel:+74950000000">+7 (495) 000-00-00</a></dd>
+      <dt>Почта</dt><dd><a href="mailto:hello@spitsa.example">hello@spitsa.example</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="faq" class="block">
+  <div class="head"><h2>Частые вопросы</h2></div>
+  <div class="faq">
+    <details><summary>Сколько времени занимает ремонт?</summary><p>Базовое обслуживание делаем за 2 часа, сложные работы за день. Если нужна заказная деталь, предупредим о сроках при согласовании.</p></details>
+    <details><summary>Берёте ли вы деньги за диагностику?</summary><p>Нет. Если вы отказались от ремонта после диагностики, платить не нужно.</p></details>
+    <details><summary>Какая гарантия?</summary><p>30 дней на выполненные работы. Если проблема вернулась по нашей вине, исправим бесплатно.</p></details>
+    <details><summary>Работаете ли вы с электровелосипедами?</summary><p>С механической частью да. Моторы и батареи мы не ремонтируем и не вскрываем.</p></details>
+    <details><summary>Можно ли оставить велосипед на хранение?</summary><p>Да, первые три дня после ремонта бесплатно, дальше 100 ₽ в сутки.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Мастерская «Спица»</span><a href="#top">Наверх</a></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
